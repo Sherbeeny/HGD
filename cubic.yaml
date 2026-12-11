@@ -1,0 +1,9 @@
+reviews:
+  enabled: true
+  review_instructions: >
+    HGD is a deterministic approval gate. Read HumanOwnerSOT/INDEX.md first.
+    HumanOwnerSOT/ is writable only by the HGD bot: flag any PR editing it
+    outside a bot filing. Flag contradictions between code and approved
+    scenarios, implementation PRs missing a test carrying the scenario ID
+    (e.g. SOT-FORMAT-01), and any LLM call in validation, index generation,
+    or filing paths. One concern per PR.
