@@ -12,7 +12,8 @@ extra_instructions = """
 HGD is a deterministic approval gate. Check the diff against
 HumanOwnerSOT/INDEX.md and the relevant approved scenarios. Flag:
 contradictions with the SOT, edits to HumanOwnerSOT/ outside a bot filing,
-implementation PRs missing a test carrying the scenario ID, and any LLM
+implementation PRs missing a test carrying the scenario ID (manual
+scenarios: screenshot evidence instead), and any LLM
 call in validation, index generation, or filing paths.
 """
 
