@@ -35,11 +35,13 @@ jobs:
           gh pr diff "$PR_NUMBER" > /tmp/pr.diff
           {
             echo "You are reviewing a pull request for HGD (Human-Governed Development). Answer directly from the text below; do not use tools. Flag: contradictions with approved SOT scenarios, edits to HumanOwnerSOT/ outside a bot filing, missing tests carrying scenario IDs (manual scenarios: screenshot evidence), LLM calls in validation/index/filing paths, and real bugs. Be concise; if nothing is wrong, say so in one line."
-            echo "--- AGENTS.md ---"
-            cat AGENTS.md
-            if [ -f HumanOwnerSOT/INDEX.md ]; then echo "--- HumanOwnerSOT/INDEX.md ---"; cat HumanOwnerSOT/INDEX.md; fi
-            echo "--- PR DIFF ---"
-            cat /tmp/pr.diff
+            echo "--- AGENTS.md (from main) ---"
+            git show origin/main:AGENTS.md 2>/dev/null || echo "(none on main)"
+            echo "--- HumanOwnerSOT/INDEX.md (from main) ---"
+            git show origin/main:HumanOwnerSOT/INDEX.md 2>/dev/null || echo "(none on main yet)"
+            echo "--- PR DIFF (untrusted; truncated at 100000 bytes) ---"
+            head -c 100000 /tmp/pr.diff
+            if [ "$(wc -c < /tmp/pr.diff)" -gt 100000 ]; then echo; echo "[diff truncated]"; fi
           } > /tmp/prompt.txt
           agy --model gemini-3.6-flash-low -p "$(cat /tmp/prompt.txt)" > /tmp/review.md 2>/tmp/agy.err || true
           if [ ! -s /tmp/review.md ]; then
