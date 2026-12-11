@@ -33,8 +33,15 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
         run: |
           gh pr diff "$PR_NUMBER" > /tmp/pr.diff
-          PROMPT="You are reviewing a pull request for HGD (Human-Governed Development). Read AGENTS.md and, if present, HumanOwnerSOT/INDEX.md in this checkout. Review the diff in /tmp/pr.diff. Flag: contradictions with approved SOT scenarios, edits to HumanOwnerSOT/ outside a bot filing, missing tests carrying scenario IDs, LLM calls in validation/index/filing paths, and real bugs. Be concise; if nothing is wrong, say so in one line."
-          agy --model gemini-3.6-flash-low -p "$PROMPT" > /tmp/review.md 2>/tmp/agy.err || true
+          {
+            echo "You are reviewing a pull request for HGD (Human-Governed Development). Answer directly from the text below; do not use tools. Flag: contradictions with approved SOT scenarios, edits to HumanOwnerSOT/ outside a bot filing, missing tests carrying scenario IDs (manual scenarios: screenshot evidence), LLM calls in validation/index/filing paths, and real bugs. Be concise; if nothing is wrong, say so in one line."
+            echo "--- AGENTS.md ---"
+            cat AGENTS.md
+            if [ -f HumanOwnerSOT/INDEX.md ]; then echo "--- HumanOwnerSOT/INDEX.md ---"; cat HumanOwnerSOT/INDEX.md; fi
+            echo "--- PR DIFF ---"
+            cat /tmp/pr.diff
+          } > /tmp/prompt.txt
+          agy --model gemini-3.6-flash-low -p "$(cat /tmp/prompt.txt)" > /tmp/review.md 2>/tmp/agy.err || true
           if [ ! -s /tmp/review.md ]; then
             echo "Antigravity produced no output (quota, auth, or soft-denied permission). Stderr tail:" > /tmp/review.md
             tail -5 /tmp/agy.err >> /tmp/review.md
