@@ -16,8 +16,11 @@ jobs:
       - name: PR Agent action step
         uses: qodo-ai/pr-agent@main
         env:
-          OPENAI_KEY: ${{ secrets.OPENROUTER_KEY }}
-          OPENAI_API_BASE: https://openrouter.ai/api/v1
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          config.model: "openrouter/deepseek/deepseek-chat-v3-0324:free"
-          config.fallback_models: '["openrouter/meta-llama/llama-3.3-70b-instruct:free"]'
+          github_action_config.auto_review: "true"
+          github_action_config.auto_describe: "false"
+          github_action_config.auto_improve: "false"
+          config.model: "openrouter/free"
+          config.fallback_models: '[]'
+          config.custom_model_max_tokens: "200000"
