@@ -26,7 +26,7 @@ jobs:
         run: |
           mkdir -p ~/.gemini/antigravity-cli
           echo '{"modelProvider":"gemini"}' > ~/.gemini/antigravity-cli/settings.json
-      - name: Review with agy
+      - name: Review with agy (flash-lite: free tier; default pro model has 0 free quota)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -34,7 +34,7 @@ jobs:
         run: |
           gh pr diff "$PR_NUMBER" > /tmp/pr.diff
           PROMPT="You are reviewing a pull request for HGD (Human-Governed Development). Read AGENTS.md and, if present, HumanOwnerSOT/INDEX.md in this checkout. Review the diff in /tmp/pr.diff. Flag: contradictions with approved SOT scenarios, edits to HumanOwnerSOT/ outside a bot filing, missing tests carrying scenario IDs, LLM calls in validation/index/filing paths, and real bugs. Be concise; if nothing is wrong, say so in one line."
-          agy -p "$PROMPT" > /tmp/review.md 2>/tmp/agy.err || true
+          agy --model gemini-3.1-flash-lite -p "$PROMPT" > /tmp/review.md 2>/tmp/agy.err || true
           if [ ! -s /tmp/review.md ]; then
             echo "Antigravity produced no output (quota, auth, or soft-denied permission). Stderr tail:" > /tmp/review.md
             tail -5 /tmp/agy.err >> /tmp/review.md
