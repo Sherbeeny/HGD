@@ -43,7 +43,7 @@ jobs:
             head -c 100000 /tmp/pr.diff
             if [ "$(wc -c < /tmp/pr.diff)" -gt 100000 ]; then echo; echo "[diff truncated]"; fi
           } > /tmp/prompt.txt
-          agy --model gemini-3.6-flash-low -p "$(cat /tmp/prompt.txt)" > /tmp/review.md 2>/tmp/agy.err || true
+          agy --model gemini-3.6-flash-low -p "$(head -c 110000 /tmp/prompt.txt)" > /tmp/review.md 2>/tmp/agy.err || true
           if [ ! -s /tmp/review.md ]; then
             echo "Antigravity produced no output (quota, auth, or soft-denied permission). Stderr tail:" > /tmp/review.md
             tail -5 /tmp/agy.err >> /tmp/review.md
