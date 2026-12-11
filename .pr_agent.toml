@@ -1,13 +1,19 @@
 [config]
-model = "openrouter/deepseek/deepseek-chat-v3-0324:free"
-fallback_models = ["openrouter/meta-llama/llama-3.3-70b-instruct:free"]
+# deepseek-chat-v3-0324:free was retired before 2026-12-11; the
+# openrouter/free router hung >9 min in PR-Agent on 2026-12-11 (run
+# 48824999593, cancelled). Nemotron 3 Ultra free: 1M context, answered
+# in ~6s in a direct test the same day.
+model = "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+fallback_models = []  # openrouter/free router hung >9 min in PR-Agent; no fallback beats a stalling one
+custom_model_max_tokens = 1000000
 
 [pr_reviewer]
 extra_instructions = """
 HGD is a deterministic approval gate. Check the diff against
 HumanOwnerSOT/INDEX.md and the relevant approved scenarios. Flag:
 contradictions with the SOT, edits to HumanOwnerSOT/ outside a bot filing,
-implementation PRs missing a test carrying the scenario ID, and any LLM
+implementation PRs missing a test carrying the scenario ID (manual
+scenarios: screenshot evidence instead), and any LLM
 call in validation, index generation, or filing paths.
 """
 

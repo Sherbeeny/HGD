@@ -1,9 +1,11 @@
+# yaml-language-server: $schema=https://cubic.dev/schema/cubic-repository-config.schema.json
+version: 1
 reviews:
   enabled: true
-  review_instructions: >
-    HGD is a deterministic approval gate. Read HumanOwnerSOT/INDEX.md first.
+  custom_instructions: >-
+    HGD is a deterministic approval gate. Read HumanOwnerSOT/INDEX.md first if present.
     HumanOwnerSOT/ is writable only by the HGD bot: flag any PR editing it
     outside a bot filing. Flag contradictions between code and approved
     scenarios, implementation PRs missing a test carrying the scenario ID
-    (e.g. SOT-FORMAT-01), and any LLM call in validation, index generation,
+    (e.g. SOT-FORMAT-01; manual scenarios need screenshot evidence instead), and any LLM call in validation, index generation,
     or filing paths. One concern per PR.
