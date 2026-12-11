@@ -4,7 +4,7 @@
 # 48824999593, cancelled). Nemotron 3 Ultra free: 1M context, answered
 # in ~6s in a direct test the same day.
 model = "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
-fallback_models = ["openrouter/free"]
+fallback_models = []  # openrouter/free router hung >9 min in PR-Agent; no fallback beats a stalling one
 custom_model_max_tokens = 1000000
 
 [pr_reviewer]
