@@ -2,7 +2,7 @@
 
 HGD is a deterministic approval gate (Human-Governed Development).
 
-- Read `AGENTS.md` first, then `HumanOwnerSOT/INDEX.md` if present.
+- Read `HumanOwnerSOT/INDEX.md` first if present, then `AGENTS.md`.
 - `HumanOwnerSOT/` is writable only by the HGD bot: flag any PR editing it
   outside a bot filing.
 - Flag contradictions between code and approved SOT scenarios.
