@@ -1,0 +1,22 @@
+language: en-GB
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  high_level_summary: true
+  auto_review:
+    enabled: true
+    drafts: false
+  path_instructions:
+    - path: "HumanOwnerSOT/**"
+      instructions: >
+        This tree is the human-approved source of truth, writable only by the
+        HGD bot. Flag any PR that edits it outside a bot filing. Check the
+        change against HumanOwnerSOT/INDEX.md: scenario IDs unique and never
+        reused, deltas reference existing or added IDs, every
+        Given/When/Then non-empty.
+    - path: "**"
+      instructions: >
+        Check the diff against HumanOwnerSOT/ (start at INDEX.md). Flag
+        contradictions with approved scenarios, implementation PRs missing a
+        test carrying the scenario ID, and any LLM call inside validation,
+        index generation, or filing paths, which must stay deterministic.

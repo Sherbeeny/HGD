@@ -1,0 +1,1 @@
+{"commentTypes":["logic","syntax"],"rules":[{"rule":"Flag any edit to HumanOwnerSOT/ outside a bot filing; the tree is writable only by the HGD bot. Check diffs against HumanOwnerSOT/INDEX.md and approved scenarios, flag contradictions, missing scenario-ID tests, and LLM calls in validation, index generation, or filing paths."}],"strictness":2}

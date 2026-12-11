@@ -1,0 +1,8 @@
+version: '1'
+review:
+  summary: true
+  guidelines:
+    - Read HumanOwnerSOT/INDEX.md first; flag contradictions with approved scenarios.
+    - HumanOwnerSOT/ is writable only by the HGD bot; flag edits outside a bot filing.
+    - Implementation PRs must include a test carrying each scenario ID implemented.
+    - Validation, index generation, and filing must stay deterministic and LLM-free.
